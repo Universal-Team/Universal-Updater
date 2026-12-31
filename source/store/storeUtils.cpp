@@ -175,10 +175,11 @@ static bool findInVector(const std::vector<std::string> &items, const std::strin
 	int selectedMarks: The selected mark flags.
 	bool updateAvl: if available updates should be an included flag.
 	bool installed: if the app being installed should be an included flag.
+	int llm: if the app having LLM generated content should be an included flag.
 	bool isAND: if using AND or OR mode.
 	bool isNOT: if the selection should be inverted.
 */
-void StoreUtils::search(std::string titleQuery, std::string descQuery, std::string authorQuery, std::string category, std::string console, int selectedMarks, bool updateAvl, bool installed, bool isAND, bool isNOT) {
+void StoreUtils::search(std::string titleQuery, std::string descQuery, std::string authorQuery, std::string category, std::string console, int selectedMarks, bool updateAvl, bool installed, int llm, bool isAND, bool isNOT) {
 	titleQuery = StringUtils::toUpperCase(titleQuery);
 	descQuery = StringUtils::toUpperCase(descQuery);
 	authorQuery = StringUtils::toUpperCase(authorQuery);
@@ -194,6 +195,8 @@ void StoreUtils::search(std::string titleQuery, std::string descQuery, std::stri
 
 		bool categoryOK = category.empty() || findInVector((*it)->GetCategories(), category);
 		bool consoleOK = console.empty() || findInVector((*it)->GetConsoles(), console);
+
+		bool llmOK = ((*it)->GetLlmLevel() <= llm);
 
 		bool filtersOK = selectedMarks == 0 && !updateAvl && !installed; // true if no filters selected
 		if (!filtersOK) { // otherwise check the filters
@@ -213,7 +216,7 @@ void StoreUtils::search(std::string titleQuery, std::string descQuery, std::stri
 		}
 
 		// If anything didn't pass, filter out
-		if (!(textOK && categoryOK && consoleOK && filtersOK)) {
+		if (!(textOK && categoryOK && consoleOK && llmOK && filtersOK)) {
 			it = StoreUtils::entries.erase(it);
 			--it;
 		}

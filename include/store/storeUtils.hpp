@@ -114,7 +114,7 @@ namespace StoreUtils {
 
 	void SortEntries(void);
 
-	void search(std::string titleQuery, std::string descQuery, std::string authorQuery, std::string category, std::string console, int selectedMarks, bool updateAvl, bool installed, bool isAND, bool isNOT);
+	void search(std::string titleQuery, std::string descQuery, std::string authorQuery, std::string category, std::string console, int selectedMarks, bool updateAvl, bool installed, int llm, bool isAND, bool isNOT);
 
 	void ResetEntries();
 	void LoadEntries();

@@ -69,15 +69,19 @@ StoreEntry::StoreEntry(const Value &json, const Store &store) {
 	if (info.HasMember("color") && info["color"].IsString())
 		this->AccentColor = StringUtils::ParseColorHexString(info["color"].GetString());
 
-	if (info.HasMember("llm_generation") && info["llm_generation"].IsString())
+	if (info.HasMember("llm_generation") && info["llm_generation"].IsString()) {
 		this->LlmGeneration = info["llm_generation"].GetString();
+		this->LlmLevel = 1;
+	}
 
 	if (this->LlmGeneration == "" || this->LlmGeneration == "unknown") {
 		this->LlmGeneration = Lang::get("LLM_UNKNOWN");
 	} else if (this->LlmGeneration == "yes") {
 		this->LlmGeneration = Lang::get("YES");
+		this->LlmLevel = 2;
 	} else if (this->LlmGeneration == "no") {
 		this->LlmGeneration = Lang::get("NO");
+		this->LlmLevel = 0;
 	} else if (this->LlmGeneration == "minor") {
 		this->LlmGeneration = Lang::get("LLM_MINOR");
 	}

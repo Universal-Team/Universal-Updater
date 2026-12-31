@@ -36,18 +36,19 @@ bool detailedMode = false;
 
 int marks = 0;
 bool updateFilter = false, installedFilter = false, isAND = true, isNOT = false;
+int llmFilter = 2;
 std::string searchResult = "", authorSearchResult = "";
 bool searchIncludes[] = { /* Title */ true, /* Description*/ true };
 int category = -1, console = -1;
 
-Structs::ButtonPos searchBar = { 51, 41, 262, 30 };
-Structs::ButtonPos detailedSearch = { 82, 100, 205, 25 };
-Structs::ButtonPos sendToQueue = { 82, 200, 205, 25 };
+Structs::ButtonPos searchBar = { 51, 31, 262, 30 };
+Structs::ButtonPos detailedSearch = { 82, 88, 205, 25 };
+Structs::ButtonPos sendToQueue = { 82, 205, 205, 25 };
 
 const std::string nameDescriptionLabels[] = { "TITLE", "DESCRIPTION" };
 std::vector<Structs::ButtonPos> nameDescription = {
-	{ 75, 80, 100, 10 },
-	{ 175, 80, 100, 10 }
+	{ 75, 67, 100, 10 },
+	{ 175, 67, 100, 10 }
 };
 
 std::vector<favoriteMarks> markKeys {
@@ -58,27 +59,37 @@ std::vector<favoriteMarks> markKeys {
 	favoriteMarks::SPADE
 };
 const std::string markLabels[] { "★", "♥", "♦", "♣", "♠" };
+const std::vector<int> markIcons {
+	sprites_update_filter_idx,
+	sprites_installed_filter_idx,
+	sprites_llm_filter_no_idx,
+	sprites_llm_filter_middle_idx,
+	sprites_llm_filter_yes_idx
+};
 std::vector<Structs::ButtonPos> filters = {
-	{ 64, 159, 30, 30 },
-	{ 99, 159, 30, 30 },
-	{ 134, 159, 30, 30 },
-	{ 169, 159, 30, 30 },
-	{ 204, 159, 30, 30 },
-	{ 239, 159, 30, 30 },
-	{ 274, 159, 30, 30 }
+	{  70, 145, 25, 25 }, // Star
+	{ 100, 145, 25, 25 }, // Heart
+	{ 130, 145, 25, 25 }, // Diamond
+	{  85, 175, 25, 25 }, // Club
+	{ 115, 175, 25, 25 }, // Spade
+	{ 172, 145, 25, 25 }, // Updates
+	{ 202, 145, 25, 25 }, // Installed
+	{ 244, 145, 25, 25 }, // No LLM
+	{ 259, 175, 25, 25 }, // Minor/unknown LLM
+	{ 274, 145, 25, 25 }, // Any LLM
 };
 
 const std::string notLabel = "NOT";
-const Structs::ButtonPos notBtn = { 187, 139, 30, 13 };
+const Structs::ButtonPos notBtn = { 147, 125, 30, 13 };
 
 const std::string andOrLabels[] = { "AND", "OR" };
 std::vector<Structs::ButtonPos> andOr = {
-	{ 222, 139, 30, 13 },
-	{ 257, 139, 30, 13 }
+	{ 182, 125, 30, 13 },
+	{ 217, 125, 30, 13 }
 };
 
 /* For detailed mode. */
-Structs::ButtonPos authorSearchBar = { 111, 140, 202, 30 };
+Structs::ButtonPos authorSearchBar = { 111, 135, 202, 30 };
 Structs::ButtonPos categoryBtn = { 51, 200, 126, 30 };
 Structs::ButtonPos consoleBtn = { 187, 200, 126, 30 };
 
@@ -86,6 +97,7 @@ void StoreUtils::ResetSearch() {
 	marks = 0;
 	updateFilter = false;
 	installedFilter = false;
+	llmFilter = 2;
 	isAND = true;
 	isNOT = false;
 	searchResult = "";
@@ -108,7 +120,7 @@ void StoreUtils::DoSearch() {
 		const std::string &descQuery = searchIncludes[1] ? searchResult : "";
 		const std::string &categoryStr = category == -1 ? "" : store->GetCategories()[category];
 		const std::string &consoleStr = console == -1 ? "" : store->GetConsoles()[console];
-		StoreUtils::search(titleQuery, descQuery, authorSearchResult, categoryStr, consoleStr, marks, updateFilter, installedFilter, isAND, isNOT);
+		StoreUtils::search(titleQuery, descQuery, authorSearchResult, categoryStr, consoleStr, marks, updateFilter, installedFilter, llmFilter, isAND, isNOT);
 		StoreUtils::store->SetScreenIndx(0);
 		StoreUtils::store->SetEntry(0);
 		StoreUtils::store->SetBox(0);
@@ -162,15 +174,26 @@ void StoreUtils::DrawSearchMenu() {
 		/* Filters. */
 		Gui::DrawString(84, filters[0].y - 20, 0.5f, UITheme.TextColor(), Lang::get("FILTER_TO"), 265, 0, font);
 
+		// Marks
 		for (size_t i = 0; i < markKeys.size(); i++) {
 			Gui::Draw_Rect(filters[i].x, filters[i].y, filters[i].w, filters[i].h, ((marks & markKeys[i]) ?
 				UITheme.SideBarUnselected() : UITheme.BoxInside()));
-			Gui::DrawString(filters[i].x + 9, filters[i].y + 7, 0.5f, UITheme.TextColor(), markLabels[i], 0, 0, font);
+			Gui::DrawString(filters[i].x + 7, filters[i].y + 5, 0.5f, UITheme.TextColor(), markLabels[i], 0, 0, font);
 		}
-		Gui::Draw_Rect(filters[5].x, filters[5].y, filters[5].w, filters[5].h, (updateFilter ? UITheme.SideBarUnselected() : UITheme.BoxInside()));
-		GFX::DrawIcon(sprites_update_filter_idx, filters[5].x + 8, filters[5].y + 8, UITheme.TextColor());
-		Gui::Draw_Rect(filters[6].x, filters[6].y, filters[6].w, filters[6].h, (installedFilter ? UITheme.SideBarUnselected() : UITheme.BoxInside()));
-		GFX::DrawIcon(sprites_installed_filter_idx, filters[6].x + 8, filters[6].y + 8, UITheme.TextColor());
+
+		// Update, Installed, & LLMs
+		bool markStatus[] = {
+			updateFilter,
+			installedFilter,
+			llmFilter == 0,
+			llmFilter == 1,
+			llmFilter == 2
+		};
+		for (size_t i = 0; i < markIcons.size(); i++) {
+			const Structs::ButtonPos &pos = filters[i + 5];
+			Gui::Draw_Rect(pos.x, pos.y, pos.w, pos.h, (markStatus[i] ? UITheme.SideBarUnselected() : UITheme.BoxInside()));
+			GFX::DrawIcon(markIcons[i], pos.x + 6, pos.y + 6, UITheme.TextColor());
+		}
 
 		Gui::Draw_Rect(sendToQueue.x, sendToQueue.y, sendToQueue.w, sendToQueue.h, UITheme.MarkUnselected());
 		Gui::DrawStringCentered(23, sendToQueue.y + 6, 0.45f, UITheme.TextColor(), Lang::get("SELECTION_QUEUE"), 200, 0, font);
@@ -259,6 +282,13 @@ void StoreUtils::SearchHandle() {
 			if (touching(touch, filters[6])) {
 				installedFilter = !installedFilter;
 				didTouch = true;
+			}
+			for(size_t i = 0; i < 3; i++) {
+				if (touching(touch, filters[7 + i])) {
+					llmFilter = i;
+					didTouch = true;
+					break;
+				}
 			}
 
 			if (touching(touch, sendToQueue)) {

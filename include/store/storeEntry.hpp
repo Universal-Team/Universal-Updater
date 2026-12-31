@@ -48,6 +48,7 @@ public:
 	int GetStars() const { return this->Stars; };
 	const std::string &GetLicense() const { return this->License; };
 	const std::string &GetLlmGeneration() const { return this->LlmGeneration; };
+	int GetLlmLevel() const { return this->LlmLevel; };
 	const std::string &GetWiki() const { return this->Wiki; };
 	const std::string &GetPreinstallMessage() const { return this->PreinstallMessage; };
 	const std::vector<std::string> &GetInstalledFiles(int index) const { return this->InstalledFiles; };
@@ -85,7 +86,7 @@ public:
 
 private:
 	std::string Title, Author, Description, Category, Version, Console, LastUpdated, License, LlmGeneration, MarkString, ReleaseNotes, Wiki, PreinstallMessage, UniStore;
-	int Stars = 0;
+	int Stars = 0, LlmLevel = 0;
 	C2D_Image Icon;
 	int SheetIndex = 0, Marks = 0;
 	uint32_t AccentColor = 0;
