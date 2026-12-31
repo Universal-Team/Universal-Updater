@@ -29,6 +29,7 @@
 	"CHANGE_SHORTCUT_PATH": "Change shortcut path",
 	"CHECK_UNISTORE_UPDATES": "Checking for UniStore updates...",
 	"CHECK_UU_UPDATES": "Checking for Universal-Updater updates...",
+	"CONFIRM_SELECTION_TO_QUEUE": "Are you sure you want to add all %d item(s) to queue?",
 	"CONNECT_WIFI": "Please Connect to WiFi.",
 	"CONNECTING_WIFI": "Connecting to WiFi...\n\nPlease Wait",
 	"CONSOLE": "Console",

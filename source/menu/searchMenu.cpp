@@ -262,7 +262,13 @@ void StoreUtils::SearchHandle() {
 			}
 
 			if (touching(touch, sendToQueue)) {
-				StoreUtils::AddAllToQueue();
+				int installableCount = StoreUtils::GetInstallableCount();
+				char buffer[1024];
+				snprintf(buffer, sizeof(buffer), Lang::get("CONFIRM_SELECTION_TO_QUEUE").c_str(), installableCount);
+				if (installableCount > 0 && Msg::promptMsg(buffer, "Universal-Updater/selection-to-queue", true)) {
+					StoreUtils::AddAllToQueue();
+				}
+
 				didTouch = true;
 			}
 

@@ -251,6 +251,26 @@ void StoreUtils::RefreshInstalledApps(const std::string &nameFilter) {
 }
 
 /*
+	Gets the number of installable entries.
+*/
+int StoreUtils::GetInstallableCount() {
+	int total = 0;
+
+	if (StoreUtils::store && StoreUtils::store->GetValid() && StoreUtils::meta && !StoreUtils::entries.empty()) { // Ensure all is valid.
+		for (const std::shared_ptr<StoreEntry> &entry : StoreUtils::entries) {
+			if (!entry) continue; // Ensure pointer is valid.
+			for(size_t i = 0; i < entry->GetScripts().size(); i++) {
+				if(entry->GetScript(i).IsInstalled()) {
+					total++;
+				}
+			}
+		}
+	}
+
+	return total;
+}
+
+/*
 	Add all update-able entries to the queue.
 */
 void StoreUtils::AddAllToQueue() {

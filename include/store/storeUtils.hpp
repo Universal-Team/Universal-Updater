@@ -121,6 +121,7 @@ namespace StoreUtils {
 
 	void RefreshInstalledApps(const std::string &nameFilter);
 
+	int GetInstallableCount();
 	void AddAllToQueue();
 };
 
