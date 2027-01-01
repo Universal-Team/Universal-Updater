@@ -29,6 +29,7 @@
 	"CHANGE_SHORTCUT_PATH": "Zmień lokalizację skrótów",
 	"CHECK_UNISTORE_UPDATES": "Sprawdzanie dostępności aktualizacji UniStore'ów...",
 	"CHECK_UU_UPDATES": "Sprawdzanie dostępności aktualizacji Universal-Updatera...",
+	"CONFIRM_SELECTION_TO_QUEUE": "Are you sure you want to add all %d item(s) to queue?",
 	"CONNECT_WIFI": "Proszę połączyć się z Wi-Fi.",
 	"CONNECTING_WIFI": "Connecting to WiFi...\n\nPlease Wait",
 	"CONSOLE": "Konsola",

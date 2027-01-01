@@ -29,6 +29,7 @@
 	"CHANGE_SHORTCUT_PATH": "Cambiar ruta del acceso directo",
 	"CHECK_UNISTORE_UPDATES": "Buscando actualizaciones para UniStore...",
 	"CHECK_UU_UPDATES": "Buscando actualizaciones para Universal-Updater...",
+	"CONFIRM_SELECTION_TO_QUEUE": "Are you sure you want to add all %d item(s) to queue?",
 	"CONNECT_WIFI": "Por favor, conéctese a WiFi.",
 	"CONNECTING_WIFI": "Conectando a la red WiFi...\n\nEspera",
 	"CONSOLE": "Consola",

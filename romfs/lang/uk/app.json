@@ -29,6 +29,7 @@
 	"CHANGE_SHORTCUT_PATH": "Змінити шлях скорочення",
 	"CHECK_UNISTORE_UPDATES": "Перевірка оновлень UniStore...",
 	"CHECK_UU_UPDATES": "Перевірка оновлень Universal-Updater...",
+	"CONFIRM_SELECTION_TO_QUEUE": "Are you sure you want to add all %d item(s) to queue?",
 	"CONNECT_WIFI": "Будь ласка, під'єднайтеся до Wi-Fi.",
 	"CONNECTING_WIFI": "Підключення до Wi-Fi...\n\nБудь ласка, зачекайте",
 	"CONSOLE": "Консоль",

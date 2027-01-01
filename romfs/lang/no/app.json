@@ -29,6 +29,7 @@
 	"CHANGE_SHORTCUT_PATH": "Endre snarvei-filbane",
 	"CHECK_UNISTORE_UPDATES": "Ser etter UniStore-oppdateringer...",
 	"CHECK_UU_UPDATES": "Ser etter «Universal-Updater»-oppdateringer...",
+	"CONFIRM_SELECTION_TO_QUEUE": "Are you sure you want to add all %d item(s) to queue?",
 	"CONNECT_WIFI": "Vennligst koble til WiFi.",
 	"CONNECTING_WIFI": "Connecting to WiFi...\n\nPlease Wait",
 	"CONSOLE": "Konsoll",

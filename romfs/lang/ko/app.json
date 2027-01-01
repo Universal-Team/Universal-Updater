@@ -29,6 +29,7 @@
 	"CHANGE_SHORTCUT_PATH": "바로 가기 경로 변경",
 	"CHECK_UNISTORE_UPDATES": "UniStore 업데이트 확인 중...",
 	"CHECK_UU_UPDATES": "Universal-Updater 업데이트 확인 중...",
+	"CONFIRM_SELECTION_TO_QUEUE": "Are you sure you want to add all %d item(s) to queue?",
 	"CONNECT_WIFI": "Wi-Fi에 연결하세요.",
 	"CONNECTING_WIFI": "Connecting to WiFi...\n\nPlease Wait",
 	"CONSOLE": "콘솔",

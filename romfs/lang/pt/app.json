@@ -29,6 +29,7 @@
 	"CHANGE_SHORTCUT_PATH": "Alterar o caminho de atalhos",
 	"CHECK_UNISTORE_UPDATES": "A verificar se há atualizações da UniStore...",
 	"CHECK_UU_UPDATES": "A verificar se há atualizações do Universal-Updater...",
+	"CONFIRM_SELECTION_TO_QUEUE": "Are you sure you want to add all %d item(s) to queue?",
 	"CONNECT_WIFI": "Por favor, conecta-te ao WiFi.",
 	"CONNECTING_WIFI": "Connecting to WiFi...\n\nPlease Wait",
 	"CONSOLE": "Consola",

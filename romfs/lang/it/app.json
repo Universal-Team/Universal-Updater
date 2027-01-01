@@ -29,6 +29,7 @@
 	"CHANGE_SHORTCUT_PATH": "Cambia percorso collegamenti",
 	"CHECK_UNISTORE_UPDATES": "Controllo degli aggiornamenti di UniStore...",
 	"CHECK_UU_UPDATES": "Controllo degli aggiornamenti di Universal-Updater...",
+	"CONFIRM_SELECTION_TO_QUEUE": "Elementi da aggiungere alla coda: %d. Continuare?",
 	"CONNECT_WIFI": "Connettiti a una rete WiFi.",
 	"CONNECTING_WIFI": "Connessione al Wi-Fi...\n\nAttendere",
 	"CONSOLE": "Console",

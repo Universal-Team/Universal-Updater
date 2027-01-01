@@ -29,6 +29,7 @@
 	"CHANGE_SHORTCUT_PATH": "Verknüpfungspfad ändern",
 	"CHECK_UNISTORE_UPDATES": "Updates für UniStore werden gesucht...",
 	"CHECK_UU_UPDATES": "Updates für Universal-Updater werden gesucht...",
+	"CONFIRM_SELECTION_TO_QUEUE": "Are you sure you want to add all %d item(s) to queue?",
 	"CONNECT_WIFI": "Bitte mit dem WLAN verbinden.",
 	"CONNECTING_WIFI": "WLAN-Verbindung wird hergestellt...\n\nBitte warten",
 	"CONSOLE": "Konsole",

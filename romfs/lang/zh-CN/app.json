@@ -29,6 +29,7 @@
 	"CHANGE_SHORTCUT_PATH": "更改快捷方式路径",
 	"CHECK_UNISTORE_UPDATES": "正在检查 UniStore 更新...",
 	"CHECK_UU_UPDATES": "正在检查 Universal-Updater 更新...",
+	"CONFIRM_SELECTION_TO_QUEUE": "Are you sure you want to add all %d item(s) to queue?",
 	"CONNECT_WIFI": "请连接到 WiFi 热点。",
 	"CONNECTING_WIFI": "正在连接WiFi……\n\n请稍等",
 	"CONSOLE": "主机平台",

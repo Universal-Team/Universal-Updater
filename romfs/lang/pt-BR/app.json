@@ -29,6 +29,7 @@
 	"CHANGE_SHORTCUT_PATH": "Mudar pasta de atalhos",
 	"CHECK_UNISTORE_UPDATES": "Verificando atualizações para UniStore...",
 	"CHECK_UU_UPDATES": "Verificando atualizações para Universal-Updater...",
+	"CONFIRM_SELECTION_TO_QUEUE": "Are you sure you want to add all %d item(s) to queue?",
 	"CONNECT_WIFI": "Certifique-se de que está conectado ao Wi-Fi.",
 	"CONNECTING_WIFI": "Connecting to WiFi...\n\nPlease Wait",
 	"CONSOLE": "Console",

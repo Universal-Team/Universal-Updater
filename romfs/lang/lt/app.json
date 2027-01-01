@@ -29,6 +29,7 @@
 	"CHANGE_SHORTCUT_PATH": "Keisti nuorodos kelią",
 	"CHECK_UNISTORE_UPDATES": "Ieškoma „UniStore“ atnaujinimų...",
 	"CHECK_UU_UPDATES": "Ieškoma Universal-Updater atnaujinimų...",
+	"CONFIRM_SELECTION_TO_QUEUE": "Are you sure you want to add all %d item(s) to queue?",
 	"CONNECT_WIFI": "Prašome prisijungti prie „WiFi“.",
 	"CONNECTING_WIFI": "Connecting to WiFi...\n\nPlease Wait",
 	"CONSOLE": "Konsolė",

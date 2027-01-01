@@ -29,6 +29,7 @@
 	"CHANGE_SHORTCUT_PATH": "Skift genvejssti",
 	"CHECK_UNISTORE_UPDATES": "Søger efter UniStore-opdateringer...",
 	"CHECK_UU_UPDATES": "Søger efter Universal-Updater-opdateringer...",
+	"CONFIRM_SELECTION_TO_QUEUE": "Are you sure you want to add all %d item(s) to queue?",
 	"CONNECT_WIFI": "Forbind venligst til WiFi.",
 	"CONNECTING_WIFI": "Connecting to WiFi...\n\nPlease Wait",
 	"CONSOLE": "Konsol",

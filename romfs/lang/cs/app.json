@@ -29,6 +29,7 @@
 	"CHANGE_SHORTCUT_PATH": "Upravte cestu zkratky",
 	"CHECK_UNISTORE_UPDATES": "Kontrola aktualizací pro UniStore...",
 	"CHECK_UU_UPDATES": "Kontrola aktualizací pro Universal-Updater...",
+	"CONFIRM_SELECTION_TO_QUEUE": "Are you sure you want to add all %d item(s) to queue?",
 	"CONNECT_WIFI": "Vytvořte Připojení k síti WiFi.",
 	"CONNECTING_WIFI": "Connecting to WiFi...\n\nPlease Wait",
 	"CONSOLE": "Systém",

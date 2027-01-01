@@ -29,6 +29,7 @@
 	"CHANGE_SHORTCUT_PATH": "Kısayol yolunu değiştir",
 	"CHECK_UNISTORE_UPDATES": "UniStore güncellemeleri kontrol ediliyor...",
 	"CHECK_UU_UPDATES": "Universal-Updater güncellemeleri kontrol ediliyor...",
+	"CONFIRM_SELECTION_TO_QUEUE": "Are you sure you want to add all %d item(s) to queue?",
 	"CONNECT_WIFI": "Lütfen WiFi'ye bağlanın.",
 	"CONNECTING_WIFI": "Connecting to WiFi...\n\nPlease Wait",
 	"CONSOLE": "Konsol",

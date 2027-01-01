@@ -29,6 +29,7 @@
 	"CHANGE_SHORTCUT_PATH": "Schimbați calea scurtăturilor",
 	"CHECK_UNISTORE_UPDATES": "Se caută actualizări pentru UniStore...",
 	"CHECK_UU_UPDATES": "Se caută actualizări pentru Universal Updater...",
+	"CONFIRM_SELECTION_TO_QUEUE": "Are you sure you want to add all %d item(s) to queue?",
 	"CONNECT_WIFI": "Vă rugăm să vă conectați la internet.",
 	"CONNECTING_WIFI": "Connecting to WiFi...\n\nPlease Wait",
 	"CONSOLE": "Consola",

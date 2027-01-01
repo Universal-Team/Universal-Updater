@@ -29,6 +29,7 @@
 	"CHANGE_SHORTCUT_PATH": "Parancsikon útvonal módosítás",
 	"CHECK_UNISTORE_UPDATES": "UniStore frissítések ellenőrzése...",
 	"CHECK_UU_UPDATES": "Universal-Updater frissítések ellenőrzése...",
+	"CONFIRM_SELECTION_TO_QUEUE": "Are you sure you want to add all %d item(s) to queue?",
 	"CONNECT_WIFI": "Kérjük kapcsolódj WiFi-re.",
 	"CONNECTING_WIFI": "Csatlakozás a WiFi-hez...\n\nKérjük várj",
 	"CONSOLE": "Konzol",

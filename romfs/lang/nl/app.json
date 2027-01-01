@@ -29,6 +29,7 @@
 	"CHANGE_SHORTCUT_PATH": "Verander snelkoppeling pad",
 	"CHECK_UNISTORE_UPDATES": "Controleren op UniStore updates...",
 	"CHECK_UU_UPDATES": "Controleren op Universal-Updater updates...",
+	"CONFIRM_SELECTION_TO_QUEUE": "Are you sure you want to add all %d item(s) to queue?",
 	"CONNECT_WIFI": "Verbind alsjeblieft met WiFi.",
 	"CONNECTING_WIFI": "Connecting to WiFi...\n\nPlease Wait",
 	"CONSOLE": "Console",

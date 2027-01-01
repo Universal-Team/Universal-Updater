@@ -29,6 +29,7 @@
 	"CHANGE_SHORTCUT_PATH": "改變捷徑",
 	"CHECK_UNISTORE_UPDATES": "正在檢查 UniStore 更新...",
 	"CHECK_UU_UPDATES": "正在檢查 Universal-Updater 更新...",
+	"CONFIRM_SELECTION_TO_QUEUE": "Are you sure you want to add all %d item(s) to queue?",
 	"CONNECT_WIFI": "請連接到 WiFi。",
 	"CONNECTING_WIFI": "Connecting to WiFi...\n\nPlease Wait",
 	"CONSOLE": "主控臺",

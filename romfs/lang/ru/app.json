@@ -29,6 +29,7 @@
 	"CHANGE_SHORTCUT_PATH": "Изменить путь к ярлыку",
 	"CHECK_UNISTORE_UPDATES": "Проверка обновлений UniStore...",
 	"CHECK_UU_UPDATES": "Проверка обновлений Universal-Updater...",
+	"CONFIRM_SELECTION_TO_QUEUE": "Добавить все выбранные объекты %d в очередь?",
 	"CONNECT_WIFI": "Пожалуйста, подключитесь к Wi-Fi.",
 	"CONNECTING_WIFI": "Подключение к Wi-Fi...\n\nПожалуйста, подождите",
 	"CONSOLE": "Консоль",
