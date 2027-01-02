@@ -49,8 +49,10 @@ StoreEntry::StoreEntry(const Value &json, const Store &store) {
 		this->Author = info["author"].GetString();
 	if (info.HasMember("description") && info["description"].IsString())
 		this->Description = info["description"].GetString();
-	if (info.HasMember("license") && info["license"].IsString())
+	if (info.HasMember("license") && info["license"].IsString()) {
 		this->License = info["license"].GetString();
+		this->Foss = !this->License.empty() && this->License != "All Rights Reserved" && this->License.rfind("©", 0) != 0;
+	}
 
 	if (info.HasMember("version") && info["version"].IsString())
 		this->Version = info["version"].GetString();

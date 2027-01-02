@@ -35,7 +35,7 @@ extern bool touching(touchPosition touch, Structs::ButtonPos button);
 bool detailedMode = false;
 
 int marks = 0;
-bool updateFilter = false, installedFilter = false, isAND = true, isNOT = false;
+bool updateFilter = false, installedFilter = false, fossFilter = false, isAND = true, isNOT = false;
 int llmFilter = 2;
 std::string searchResult = "", authorSearchResult = "";
 bool searchIncludes[] = { /* Title */ true, /* Description*/ true };
@@ -62,6 +62,7 @@ const std::string markLabels[] { "★", "♥", "♦", "♣", "♠" };
 const std::vector<int> markIcons {
 	sprites_update_filter_idx,
 	sprites_installed_filter_idx,
+	sprites_copyleft_idx,
 	sprites_llm_filter_no_idx,
 	sprites_llm_filter_middle_idx,
 	sprites_llm_filter_yes_idx
@@ -74,18 +75,19 @@ std::vector<Structs::ButtonPos> filters = {
 	{ 115, 175, 25, 25 }, // Spade
 	{ 172, 145, 25, 25 }, // Updates
 	{ 202, 145, 25, 25 }, // Installed
+	{ 187, 175, 25, 25 }, // FOSS
 	{ 244, 145, 25, 25 }, // No LLM
 	{ 259, 175, 25, 25 }, // Minor/unknown LLM
 	{ 274, 145, 25, 25 }, // Any LLM
 };
 
 const std::string notLabel = "NOT";
-const Structs::ButtonPos notBtn = { 147, 125, 30, 13 };
+const Structs::ButtonPos notBtn = { 147, 127, 30, 13 };
 
 const std::string andOrLabels[] = { "AND", "OR" };
 std::vector<Structs::ButtonPos> andOr = {
-	{ 182, 125, 30, 13 },
-	{ 217, 125, 30, 13 }
+	{ 182, 127, 30, 13 },
+	{ 217, 127, 30, 13 }
 };
 
 /* For detailed mode. */
@@ -97,6 +99,7 @@ void StoreUtils::ResetSearch() {
 	marks = 0;
 	updateFilter = false;
 	installedFilter = false;
+	fossFilter = false;
 	llmFilter = 2;
 	isAND = true;
 	isNOT = false;
@@ -120,7 +123,7 @@ void StoreUtils::DoSearch() {
 		const std::string &descQuery = searchIncludes[1] ? searchResult : "";
 		const std::string &categoryStr = category == -1 ? "" : store->GetCategories()[category];
 		const std::string &consoleStr = console == -1 ? "" : store->GetConsoles()[console];
-		StoreUtils::search(titleQuery, descQuery, authorSearchResult, categoryStr, consoleStr, marks, updateFilter, installedFilter, llmFilter, isAND, isNOT);
+		StoreUtils::search(titleQuery, descQuery, authorSearchResult, categoryStr, consoleStr, marks, updateFilter, installedFilter, fossFilter, llmFilter, isAND, isNOT);
 		StoreUtils::store->SetScreenIndx(0);
 		StoreUtils::store->SetEntry(0);
 		StoreUtils::store->SetBox(0);
@@ -181,10 +184,11 @@ void StoreUtils::DrawSearchMenu() {
 			Gui::DrawString(filters[i].x + 7, filters[i].y + 5, 0.5f, UITheme.TextColor(), markLabels[i], 0, 0, font);
 		}
 
-		// Update, Installed, & LLMs
+		// Update, Installed, FOSS, & LLMs
 		bool markStatus[] = {
 			updateFilter,
 			installedFilter,
+			fossFilter,
 			llmFilter == 0,
 			llmFilter == 1,
 			llmFilter == 2
@@ -283,8 +287,12 @@ void StoreUtils::SearchHandle() {
 				installedFilter = !installedFilter;
 				didTouch = true;
 			}
+			if (touching(touch, filters[7])) {
+				fossFilter = !fossFilter;
+				didTouch = true;
+			}
 			for(size_t i = 0; i < 3; i++) {
-				if (touching(touch, filters[7 + i])) {
+				if (touching(touch, filters[8 + i])) {
 					llmFilter = i;
 					didTouch = true;
 					break;

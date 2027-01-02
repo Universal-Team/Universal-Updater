@@ -47,6 +47,7 @@ public:
 	const std::string &GetLastUpdated() const { return this->LastUpdated; };
 	int GetStars() const { return this->Stars; };
 	const std::string &GetLicense() const { return this->License; };
+	const bool GetFoss() const { return this->Foss; };
 	const std::string &GetLlmGeneration() const { return this->LlmGeneration; };
 	int GetLlmLevel() const { return this->LlmLevel; };
 	const std::string &GetWiki() const { return this->Wiki; };
@@ -93,7 +94,7 @@ private:
 	std::vector<Script> Scripts;
 	std::vector<std::string> FullCategory, FullConsole, Screenshots, ScreenshotNames, InstalledFiles;
 	std::vector<int> TitleIds;
-	bool UpdateAvailable = false, vHasIcon = false, Installed = false;
+	bool UpdateAvailable = false, vHasIcon = false, Installed = false, Foss = false;
 };
 
 #endif
